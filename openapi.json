@@ -1,0 +1,464 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "I Hate Licking Envelopes API",
+    "version": "1.1.0",
+    "description": "Print and mail paper letters by USPS. No account or API key. Supports free-to-prepare human checkout orders (/api/orders/*), autonomous HTTP 402 machine payments via Stripe MPP & x402 (/api/v1/mail/*), Universal Commerce Protocol (/.well-known/ucp), and Remote MCP (https://ihatelickingenvelopes.com/mcp)."
+  },
+  "x-service-info": {
+    "categories": [
+      "mail",
+      "postal",
+      "communications",
+      "utilities"
+    ],
+    "docs": {
+      "homepage": "https://ihatelickingenvelopes.com",
+      "apiReference": "https://ihatelickingenvelopes.com/openapi.json",
+      "llms": "/llms.txt"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ihatelickingenvelopes.com"
+    }
+  ],
+  "paths": {
+    "/api/quote": {
+      "get": {
+        "operationId": "getMailQuote",
+        "summary": "Flat price, page limit and timing",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "letter",
+                "certified"
+              ]
+            }
+          },
+          {
+            "name": "pages",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "return_receipt",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "electronic",
+                "green_card"
+              ]
+            }
+          },
+          {
+            "name": "first_class_copy",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Quote"
+          }
+        }
+      }
+    },
+    "/api/orders/letter": {
+      "post": {
+        "operationId": "createLetterOrder",
+        "summary": "Prepare a First-Class letter ($5 for 1-5 pages, $10 for 6-40 pages). Charges nothing; returns preview_url and pay_url.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "to",
+                  "from",
+                  "letter_text"
+                ],
+                "properties": {
+                  "to": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "from": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "letter_text": {
+                    "type": "string",
+                    "description": "Complete final letter text (or pass body_markdown)."
+                  },
+                  "body_markdown": {
+                    "type": "string",
+                    "description": "Optional alias for letter_text."
+                  },
+                  "color": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created"
+          },
+          "400": {
+            "description": "Fixable input problem; message explains"
+          }
+        }
+      }
+    },
+    "/api/orders/certified": {
+      "post": {
+        "operationId": "createCertifiedOrder",
+        "summary": "Prepare a Certified Mail letter ($15 / $20, 1-10 pages). Charges nothing; returns preview_url and pay_url.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "to",
+                  "from",
+                  "letter_text"
+                ],
+                "properties": {
+                  "to": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "from": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "letter_text": {
+                    "type": "string",
+                    "description": "Complete final letter text (or pass body_markdown)."
+                  },
+                  "body_markdown": {
+                    "type": "string",
+                    "description": "Optional alias for letter_text."
+                  },
+                  "return_receipt": {
+                    "type": "string",
+                    "enum": [
+                      "electronic",
+                      "green_card"
+                    ],
+                    "default": "electronic"
+                  },
+                  "first_class_copy": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created"
+          },
+          "400": {
+            "description": "Fixable input problem"
+          }
+        }
+      }
+    },
+    "/api/orders/{order_ref}": {
+      "get": {
+        "operationId": "getOrderStatus",
+        "summary": "Order status and USPS tracking",
+        "parameters": [
+          {
+            "name": "order_ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/mail/letter": {
+      "post": {
+        "operationId": "mailLetterMachinePaid",
+        "summary": "Print and mail a USPS First-Class letter via HTTP 402 Machine Payments (MPP / x402). $5 (1-5pp), $10 (6-40pp B&W), $20 (6-40pp color).",
+        "x-payment-info": {
+          "offers": [
+            {
+              "amount": "500",
+              "currency": "usd",
+              "description": "First-Class USPS letter, 1-5 pages (B&W or color)",
+              "intent": "charge",
+              "method": "stripe"
+            },
+            {
+              "amount": "1000",
+              "currency": "usd",
+              "description": "First-Class USPS flat 9x12 letter, 6-40 pages (B&W)",
+              "intent": "charge",
+              "method": "stripe"
+            },
+            {
+              "amount": "2000",
+              "currency": "usd",
+              "description": "First-Class USPS flat 9x12 letter, 6-40 pages (color)",
+              "intent": "charge",
+              "method": "stripe"
+            }
+          ]
+        },
+        "x-x402": {
+          "version": 2,
+          "scheme": "exact",
+          "networks": [
+            "eip155:8453"
+          ],
+          "asset": "USDC",
+          "pricesUsd": [
+            "5.00",
+            "10.00",
+            "20.00"
+          ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "to",
+                  "from",
+                  "letter_text"
+                ],
+                "properties": {
+                  "to": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "from": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "letter_text": {
+                    "type": "string",
+                    "description": "Complete final letter text (or pass body_markdown)."
+                  },
+                  "body_markdown": {
+                    "type": "string",
+                    "description": "Optional alias for letter_text."
+                  },
+                  "color": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Payment verified and letter queued for USPS print & mail (returns Payment-Receipt or PAYMENT-RESPONSE header)"
+          },
+          "400": {
+            "description": "Fixable input problem"
+          },
+          "402": {
+            "description": "Payment Required (returns WWW-Authenticate: Payment and PAYMENT-REQUIRED headers)"
+          }
+        }
+      }
+    },
+    "/api/v1/mail/certified": {
+      "post": {
+        "operationId": "mailCertifiedMachinePaid",
+        "summary": "Print and mail USPS Certified Mail via HTTP 402 Machine Payments (MPP / x402). $15 electronic return receipt, $20 physical green card (1-10pp).",
+        "x-payment-info": {
+          "offers": [
+            {
+              "amount": "1500",
+              "currency": "usd",
+              "description": "USPS Certified Mail, 1-10 pages, electronic return receipt",
+              "intent": "charge",
+              "method": "stripe"
+            },
+            {
+              "amount": "2000",
+              "currency": "usd",
+              "description": "USPS Certified Mail, 1-10 pages, physical green card (PS Form 3811)",
+              "intent": "charge",
+              "method": "stripe"
+            }
+          ]
+        },
+        "x-x402": {
+          "version": 2,
+          "scheme": "exact",
+          "networks": [
+            "eip155:8453"
+          ],
+          "asset": "USDC",
+          "pricesUsd": [
+            "15.00",
+            "20.00"
+          ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "to",
+                  "from",
+                  "letter_text"
+                ],
+                "properties": {
+                  "to": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "from": {
+                    "$ref": "#/components/schemas/Address"
+                  },
+                  "letter_text": {
+                    "type": "string",
+                    "description": "Complete final letter text (or pass body_markdown)."
+                  },
+                  "body_markdown": {
+                    "type": "string",
+                    "description": "Optional alias for letter_text."
+                  },
+                  "return_receipt": {
+                    "type": "string",
+                    "enum": [
+                      "electronic",
+                      "green_card"
+                    ],
+                    "default": "electronic"
+                  },
+                  "first_class_copy": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Payment verified and Certified Mail letter queued for USPS print & mail"
+          },
+          "400": {
+            "description": "Fixable input problem"
+          },
+          "402": {
+            "description": "Payment Required (returns WWW-Authenticate: Payment and PAYMENT-REQUIRED headers)"
+          }
+        }
+      }
+    },
+    "/ucp/checkout-sessions": {
+      "post": {
+        "operationId": "ucpCreateCheckoutSession",
+        "summary": "Create a Universal Commerce Protocol (UCP) checkout session for a USPS letter or Certified Mail order.",
+        "responses": {
+          "200": {
+            "description": "Incomplete session with recoverable messages"
+          },
+          "201": {
+            "description": "UCP checkout session created"
+          }
+        }
+      }
+    },
+    "/ucp/checkout-sessions/{id}": {
+      "get": {
+        "operationId": "ucpGetCheckoutSession",
+        "summary": "Get UCP checkout session status and USPS tracking.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "UCP checkout session"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Address": {
+        "type": "object",
+        "required": [
+          "name",
+          "line1",
+          "city",
+          "state",
+          "zip"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "line1": {
+            "type": "string"
+          },
+          "line2": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "2-letter code"
+          },
+          "zip": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
