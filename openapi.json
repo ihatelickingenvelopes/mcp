@@ -3,7 +3,13 @@
   "info": {
     "title": "I Hate Licking Envelopes API",
     "version": "1.1.0",
-    "description": "Print and mail paper letters by USPS. No account or API key. Supports free-to-prepare human checkout orders (/api/orders/*), autonomous HTTP 402 machine payments via Stripe MPP & x402 (/api/v1/mail/*), Universal Commerce Protocol (/.well-known/ucp), and Remote MCP (https://ihatelickingenvelopes.com/mcp)."
+    "description": "Print and mail paper letters by USPS. No account or API key. Supports free-to-prepare human checkout orders (/api/orders/*), autonomous HTTP 402 machine payments via Stripe MPP & x402 (/api/v1/mail/*), Universal Commerce Protocol (/.well-known/ucp), and Remote MCP (https://ihatelickingenvelopes.com/mcp).",
+    "x-guidance": "Prints and mails paper letters in the US by USPS. For agents that can pay per request, POST https://ihatelickingenvelopes.com/api/v1/mail/letter (First-Class: $5 for 1-5 pages, $10 for 6-40 pages in black and white, $20 in color) or POST https://ihatelickingenvelopes.com/api/v1/mail/certified (USPS Certified Mail, 1-10 pages: $15 with an electronic return receipt, $20 with a physical green card). Send JSON with to and from (US addresses: name, line1, city, state, zip) and letter_text (the complete final letter). Without payment the response is HTTP 402 with an MPP challenge in the WWW-Authenticate: Payment header (method stripe, intent charge); retry with the payment credential in Authorization: Payment. A successful call returns 201 with the order reference. If you cannot pay per request, POST https://ihatelickingenvelopes.com/api/orders/letter or /api/orders/certified instead: preparing is free and returns a pay_url where a person pays by card. GET https://ihatelickingenvelopes.com/api/quote gives prices, page limits and timing; GET https://ihatelickingenvelopes.com/api/orders/{order_ref} gives order status and USPS tracking. Remote MCP server (no authentication): https://ihatelickingenvelopes.com/mcp. Docs: https://ihatelickingenvelopes.com/llms.txt. US addresses only.",
+    "contact": {
+      "name": "Vistar Ventures LLC",
+      "email": "support@myprinterisbroken.com",
+      "url": "https://ihatelickingenvelopes.com/support"
+    }
   },
   "x-service-info": {
     "categories": [
@@ -67,6 +73,7 @@
             }
           }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "Quote"
@@ -113,6 +120,7 @@
             }
           }
         },
+        "security": [],
         "responses": {
           "201": {
             "description": "Order created"
@@ -170,6 +178,7 @@
             }
           }
         },
+        "security": [],
         "responses": {
           "201": {
             "description": "Order created"
@@ -194,6 +203,7 @@
             }
           }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "Status"
@@ -230,6 +240,21 @@
               "description": "First-Class USPS flat 9x12 letter, 6-40 pages (color)",
               "intent": "charge",
               "method": "stripe"
+            }
+          ],
+          "price": {
+            "mode": "dynamic",
+            "currency": "USD",
+            "min": "5.00",
+            "max": "20.00"
+          },
+          "protocols": [
+            {
+              "mpp": {
+                "method": "stripe",
+                "intent": "charge",
+                "currency": "usd"
+              }
             }
           ]
         },
@@ -314,6 +339,21 @@
               "intent": "charge",
               "method": "stripe"
             }
+          ],
+          "price": {
+            "mode": "dynamic",
+            "currency": "USD",
+            "min": "15.00",
+            "max": "20.00"
+          },
+          "protocols": [
+            {
+              "mpp": {
+                "method": "stripe",
+                "intent": "charge",
+                "currency": "usd"
+              }
+            }
           ]
         },
         "x-x402": {
@@ -388,6 +428,7 @@
       "post": {
         "operationId": "ucpCreateCheckoutSession",
         "summary": "Create a Universal Commerce Protocol (UCP) checkout session for a USPS letter or Certified Mail order.",
+        "security": [],
         "responses": {
           "200": {
             "description": "Incomplete session with recoverable messages"
@@ -412,6 +453,7 @@
             }
           }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "UCP checkout session"
