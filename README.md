@@ -1,5 +1,7 @@
 # I Hate Licking Envelopes
 
+**Languages / 言語 / 语言 / Idiomas / Sprachen / Langues:** [English](README.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md)
+
 **You write it, we mail it. No account, no licking envelopes.**
 
 [I Hate Licking Envelopes](https://ihatelickingenvelopes.com) prints and mails real paper letters by **USPS** for people and AI agents in the United States. You (or your AI assistant) write the letter; we print it, put it in an envelope, add postage and drop it in the mail. It is **snail mail / physical postal mail**, a **print and mail** service with no account, no API key and no printer.
@@ -126,3 +128,16 @@ The documentation and specs in this repository are released under the [MIT Licen
 ---
 
 Vistar Ventures LLC · 1920 14th St NW, Washington, DC 20009
+
+## All Vistar Ventures LLC Live MCP Servers
+
+All servers below are operated by **Vistar Ventures LLC**, use **Streamable HTTP** with **no authentication required**, and are published in the [Official MCP Registry](https://registry.modelcontextprotocol.io):
+
+| Service | Purpose | Live MCP Endpoint | Official Registry ID | Flat Pricing (USD) |
+|---|---|---|---|---|
+| **[I Hate Licking Envelopes](https://ihatelickingenvelopes.com)** | Multi-service USPS mailing hub (First-Class, Certified Mail, Priority, Express, Registered) | `https://ihatelickingenvelopes.com/mcp` | `com.ihatelickingenvelopes/mail` | First-Class $5/$10 · Certified $15/$20 · Priority $20/$40 · Express $45/$60 · Registered $35/$50 |
+| **[OneTimeFirstClassMail](https://onetimefirstclassmail.com)** | Single-purpose USPS First-Class Mail (PDF upload + tracking) | `https://onetimefirstclassmail.com/mcp` | `com.ihatelickingenvelopes/first-class-mail` | $5 (1–5 pp, free Color) · $10 (6–40 pp B&W) |
+| **[OneTimePriorityMail](https://onetimeprioritymail.com)** | Single-purpose USPS Priority Mail (1–3 business days, tracking) | `https://onetimeprioritymail.com/mcp` | `com.ihatelickingenvelopes/priority-mail` | $20 (1–10 pp) · $40 (11–100 pp) |
+| **[OneTimeExpressMail](https://onetimeexpressmail.com)** | Single-purpose USPS Priority Mail Express (overnight / 1–2 days) | `https://onetimeexpressmail.com/mcp` | `com.ihatelickingenvelopes/express-mail` | $45 (1–10 pp) · $60 (11–50 pp) |
+| **[OneTimeRegistered](https://onetimeregistered.com)** | Single-purpose USPS Registered Mail (highest chain-of-custody security) | `https://onetimeregistered.com/mcp` | `com.ihatelickingenvelopes/registered-mail` | $35 (1–10 pp) · $50 (11–60 pp) |
+| **[WriteForYourRights](https://writeforyourrights.com)** | Mail U.S. Congress on paper (ZIP rep lookup + local office USPS First-Class) | `https://writeforyourrights.com/mcp` | `com.ihatelickingenvelopes/write-for-your-rights` | $4 (1 rep) · $8 (2 reps) · $10 (all 3 reps) · Bulk $120–$800 |
