@@ -1,6 +1,6 @@
 # I Hate Licking Envelopes
 
-**Languages / 言語 / 语言 / Idiomas / Sprachen / Langues:** [English](README.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md)
+**Languages / 言語 / 语言 / Idiomas / Sprachen / Langues / اللغات:** [English](README.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [العربية](docs/README.ar.md)
 
 **You write it, we mail it. No account, no licking envelopes.**
 
