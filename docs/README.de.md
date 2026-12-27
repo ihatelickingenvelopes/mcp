@@ -1,6 +1,6 @@
 # I Hate Licking Envelopes — USPS-Briefpost MCP-Server (Deutsch)
 
-**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md)
 
 **Sie schreiben, wir versenden. Kein Konto, kein Briefumschlag-Anlecken.**
 

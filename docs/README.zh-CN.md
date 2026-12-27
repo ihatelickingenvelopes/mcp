@@ -1,6 +1,6 @@
 # I Hate Licking Envelopes — 美国邮政 USPS 实体信件 MCP 服务器（简体中文文档）
 
-**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md)
 
 **你来写，我们来寄。无需账号，无需舔信封。**
 

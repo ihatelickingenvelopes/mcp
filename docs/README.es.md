@@ -1,6 +1,6 @@
 # I Hate Licking Envelopes — Servidor MCP de Correo Postal USPS (Español)
 
-**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md)
 
 **Tú lo escribes, nosotros lo enviamos. Sin cuenta, sin lamer sobres.**
 

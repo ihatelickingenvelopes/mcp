@@ -1,6 +1,6 @@
 # I Hate Licking Envelopes — USPS 郵便 MCP サーバー（日本語ドキュメント）
 
-**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+**Languages:** [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md)
 
 **あなたが書く、こちらが郵送。アカウント不要、封筒なめ不要。**
 
